@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0b1220" />
+  <meta name="description" content="TITAN Forex Power — Forex market intelligence and scalping workspace." />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <title>TITAN Forex Power</title>
+</head>
+<body>
+  <div id="app">
+    <header class="topbar">
+      <a class="brand" href="#"><span class="brand-mark">T</span><span>TITAN <b>FOREX POWER</b></span></a>
+      <div class="top-status"><span class="pulse"></span> MARKET WORKSPACE <span id="clock">--:--:--</span></div>
+    </header>
+    <main class="shell">
+      <section class="hero">
+        <div><div class="eyebrow">FOREX MARKET INTELLIGENCE</div><h1>Trade with <span>market context.</span></h1>
+          <p>One workspace for price action, trader positioning, currency strength and 1–5 minute analysis.</p></div>
+        <div class="hero-chip"><span class="pulse"></span> MANUAL EXECUTION ONLY</div>
+      </section>
+      <section class="stats-grid">
+        <article class="stat-card"><div class="stat-label">BUYER POSITIONING</div><div class="stat-value green" id="buyers">--%</div><div class="stat-note" id="buyer-note">No verified live feed connected</div></article>
+        <article class="stat-card"><div class="stat-label">SELLER POSITIONING</div><div class="stat-value red" id="sellers">--%</div><div class="stat-note" id="seller-note">No verified live feed connected</div></article>
+        <article class="stat-card"><div class="stat-label">MARKET BIAS</div><div class="stat-value" id="bias">WAIT</div><div class="stat-note">Requires price + sentiment confirmation</div></article>
+        <article class="stat-card"><div class="stat-label">DATA STATUS</div><div class="stat-value small-value" id="data-status">PARTIAL</div><div class="stat-note" id="data-time">Checking available sources…</div></article>
+      </section>
+      <section class="panel">
+        <div class="section-heading"><div><div class="eyebrow">01 / MARKET MONITOR</div><h2>Major currency pairs</h2></div><span class="tag">PRICE CHARTS VIA TRADINGVIEW</span></div>
+        <div class="pair-row" id="pair-buttons"></div>
+        <div class="chart-wrap"><div id="tradingview_chart"></div></div>
+        <div class="chart-foot"><span>Chart data and indicator availability are provided by TradingView.</span><span>Use 1m / 5m in chart controls.</span></div>
+      </section>
+      <section class="two-col">
+        <article class="panel">
+          <div class="section-heading"><div><div class="eyebrow">02 / POSITIONING</div><h2>Buyer vs seller sentiment</h2></div><span class="tag muted">SOURCE-DEPENDENT</span></div>
+          <p class="muted-copy">Retail positioning is not the same as total global Forex order flow. These providers measure different trader groups and refresh at different intervals.</p>
+          <div class="sentiment-empty"><div class="empty-icon">◎</div><b>No verified percentage feed connected</b><span>We do not generate or guess long/short percentages. Open a provider below and check its timestamp and instrument.</span></div>
+          <div class="source-list">
+            <a href="https://fxssi.com/tools/current-ratio" target="_blank" rel="noopener"><span><b>FXSSI Current Ratio</b><small>Retail positioning · check provider refresh time</small></span><span class="open-link">OPEN ↗</span></a>
+            <a href="https://www.dukascopy.com/swiss/english/marketwatch/sentiment/" target="_blank" rel="noopener"><span><b>Dukascopy SWFX Sentiment</b><small>Long/short sentiment · typically slower than 1m</small></span><span class="open-link">OPEN ↗</span></a>
+            <a href="https://www.myfxbook.com/community/outlook" target="_blank" rel="noopener"><span><b>Myfxbook Community Outlook</b><small>Community positioning · API access may be restricted</small></span><span class="open-link">OPEN ↗</span></a>
+            <a href="https://fxssi.com/tools/dom-snapshots" target="_blank" rel="noopener"><span><b>FXSSI Order Book Snapshots</b><small>Order clusters and positioning · availability varies</small></span><span class="open-link">OPEN ↗</span></a>
+          </div>
+        </article>
+        <article class="panel">
+          <div class="section-heading"><div><div class="eyebrow">03 / SCALPING WORKSPACE</div><h2>Trade checklist</h2></div><span class="tag">1M / 5M</span></div>
+          <div class="checklist" id="checklist">
+            <label><input type="checkbox"> <span>Confirm spread and trading session</span></label>
+            <label><input type="checkbox"> <span>Check higher-timeframe direction</span></label>
+            <label><input type="checkbox"> <span>Identify support / resistance or liquidity</span></label>
+            <label><input type="checkbox"> <span>Wait for 1m / 5m price-action confirmation</span></label>
+            <label><input type="checkbox"> <span>Define stop-loss and position risk</span></label>
+            <label><input type="checkbox"> <span>Check sentiment source and timestamp</span></label>
+          </div>
+          <div class="notice"><b>Risk reminder</b><span>Sentiment is context, not an entry signal. A crowded long or short position can remain crowded while price keeps moving. Never trade from a percentage alone.</span></div>
+        </article>
+      </section>
+      <section class="panel">
+        <div class="section-heading"><div><div class="eyebrow">04 / MARKET SCANNER</div><h2>Watchlist</h2></div><span class="tag">SELECT A PAIR ABOVE</span></div>
+        <div class="table-scroll"><table><thead><tr><th>PAIR</th><th>CHART</th><th>TIMEFRAMES</th><th>POSITIONING</th><th>STATUS</th></tr></thead><tbody id="watchlist"></tbody></table></div>
+      </section>
+      <section class="panel">
+        <div class="section-heading"><div><div class="eyebrow">05 / DASHBOARD ALERTS</div><h2>Price alert notes</h2></div><span class="tag">LOCAL TO THIS DEVICE</span></div>
+        <p class="muted-copy">Create a reminder level to watch on your chart. This starter version stores alert notes in this browser; it does not monitor prices in the background or send broker orders.</p>
+        <form id="alert-form" class="alert-form">
+          <select id="alert-pair" aria-label="Currency pair"></select>
+          <input id="alert-price" type="number" step="any" placeholder="Price level" required aria-label="Price level">
+          <select id="alert-condition" aria-label="Condition"><option value="above">Price moves above</option><option value="below">Price moves below</option></select>
+          <button type="submit">Add reminder</button>
+        </form>
+        <div id="alerts-list" class="alerts-list"><div class="empty-line">No reminders saved yet.</div></div>
+      </section>
+      <footer><span>© <span id="year"></span> TITAN Forex Power</span><span>Market information only · No financial advice · No automatic execution</span></footer>
+    </main>
+  </div>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
