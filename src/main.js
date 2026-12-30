@@ -7,10 +7,11 @@ const pairs = [
   ["EUR/GBP","OANDA:EURGBP"],["AUD/JPY","OANDA:AUDJPY"],["EUR/AUD","OANDA:EURAUD"]
 ];
 let selected = pairs[0];
+let selectedInterval = "1";
 
 function chartMarkup(symbol){
   const config = {
-    autosize: true, symbol, interval: "1", timezone: "Etc/UTC",
+    autosize: true, symbol, interval: selectedInterval, timezone: "Etc/UTC",
     theme: "dark", style: "1", locale: "en", enable_publishing: false,
     hide_top_toolbar: false, hide_legend: false, save_image: false,
     allow_symbol_change: true, calendar: false, support_host: "https://www.tradingview.com"
@@ -26,6 +27,14 @@ function renderChart(){
   script.async = true;
   script.text = JSON.stringify(cfg);
   host.querySelector(".tradingview-widget-container").appendChild(script);
+}
+function bindTimeframes(){
+  const controls=document.getElementById("timeframe-buttons");
+  controls.querySelectorAll("[data-interval]").forEach(button=>button.addEventListener("click",()=>{
+    selectedInterval=button.dataset.interval;
+    controls.querySelectorAll("[data-interval]").forEach(item=>item.classList.toggle("active",item===button));
+    renderChart();
+  }));
 }
 function renderPairs(){
   const buttons = document.getElementById("pair-buttons");
@@ -73,5 +82,5 @@ document.getElementById("alert-form").addEventListener("submit",e=>{
   saveAlerts(items);document.getElementById("alert-price").value="";
 });
 document.getElementById("year").textContent=new Date().getFullYear();
-renderPairs();renderChart();tick();setInterval(tick,1000);checkBackend();drawAlerts();
+renderPairs();bindTimeframes();renderChart();tick();setInterval(tick,1000);checkBackend();drawAlerts();
 if("serviceWorker" in navigator && location.protocol.startsWith("http")) navigator.serviceWorker.register("/sw.js").catch(()=>{});
